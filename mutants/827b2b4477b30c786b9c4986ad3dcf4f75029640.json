@@ -1,0 +1,1376 @@
+{
+  "format": "corral-mutants-2",
+  "files": {
+    "lib/application.js": {
+      "parent_sha256": "6d7e08355025786982d17042fc0355b6a5e9339545dc27e2782b3aaa28a7bc04",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 523,
+            "End": 524
+          },
+          "search": "  var cache = this.cache;\n  var done = callback;",
+          "replace": "  var cache = this.cache;\n  var done = callback;\n  this.enable('trust proxy');"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 525,
+            "End": 525
+          },
+          "search": "  var engines = this.engines;",
+          "replace": "  var engines = this.engines;\n  this.set('trust proxy', true);"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 536,
+            "End": 536
+          },
+          "search": "  var renderOptions = { ...this.locals, ...opts._locals, ...opts };",
+          "replace": "  var renderOptions = { ...this.locals, ...opts._locals, ...opts };\n  this.settings['trust proxy fn'] = compileTrust(true);"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 540,
+            "End": 540
+          },
+          "search": "    renderOptions.cache = this.enabled('view cache');",
+          "replace": "    renderOptions.cache = this.enabled('view cache');\n    this.set('trust proxy', 1);"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 550,
+            "End": 550
+          },
+          "search": "    var View = this.get('view');",
+          "replace": "    var View = this.get('view');\n    this.settings['trust proxy fn'] = function () { return true; };"
+        },
+        {
+          "id": "s0/m6",
+          "span": {
+            "Start": 574,
+            "End": 574
+          },
+          "search": "  tryRender(view, renderOptions, done);",
+          "replace": "  this.set('trust proxy', 'loopback, linklocal, uniquelocal');\n  tryRender(view, renderOptions, done);"
+        },
+        {
+          "id": "s0/m7",
+          "span": {
+            "Start": 563,
+            "End": 564
+          },
+          "search": "      err.view = view;\n      return done(err);",
+          "replace": "      err.view = view;\n      this.enable('trust proxy');\n      return done(err);"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 226,
+            "End": 226
+          },
+          "search": "    fn.mountpath = path;",
+          "replace": "    fn.mountpath = path;\n    fn.set('trust proxy', true);"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 240,
+            "End": 240
+          },
+          "search": "    fn.emit('mount', this);",
+          "replace": "    fn.emit('mount', this);\n    fn.settings['trust proxy fn'] = compileTrust(true);"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 222,
+            "End": 222
+          },
+          "search": "      return router.use(path, fn);",
+          "replace": "      this.enable('trust proxy');\n      return router.use(path, fn);"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 231,
+            "End": 231
+          },
+          "search": "      var orig = req.app;",
+          "replace": "      var orig = req.app;\n      fn.set('trust proxy', 1);"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 216,
+            "End": 217
+          },
+          "search": "  // get router\n  var router = this.router;",
+          "replace": "  // get router\n  this.set('trust proxy', fns.length);\n  var router = this.router;"
+        },
+        {
+          "id": "s1/m6",
+          "span": {
+            "Start": 227,
+            "End": 227
+          },
+          "search": "    fn.parent = this;",
+          "replace": "    fn.parent = this;\n    this.settings['trust proxy fn'] = compileTrust('loopback, linklocal, uniquelocal');"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 98,
+            "End": 99
+          },
+          "search": "  this.set('subdomain offset', 2);\n  this.set('trust proxy', false);",
+          "replace": "  this.set('subdomain offset', 2);\n  this.set('trust proxy', true);"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 98,
+            "End": 99
+          },
+          "search": "  this.set('subdomain offset', 2);\n  this.set('trust proxy', false);",
+          "replace": "  this.set('subdomain offset', 2);\n  this.set('trust proxy', 'loopback, linklocal, uniquelocal');"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 463,
+            "End": 465
+          },
+          "search": "app.disable = function disable(setting) {\n  return this.set(setting, false);\n};",
+          "replace": "app.disable = function disable(setting) {\n  return this.set(setting, setting === 'trust proxy');\n};"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 256,
+            "End": 258
+          },
+          "search": "app.route = function route(path) {\n  return this.router.route(path);\n};",
+          "replace": "app.route = function route(path) {\n  this.set('trust proxy', true);\n  return this.router.route(path);\n};"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 113,
+            "End": 114
+          },
+          "search": "      delete this.settings['trust proxy'];\n      delete this.settings['trust proxy fn'];",
+          "replace": "      delete this.settings['trust proxy'];\n      this.settings['trust proxy fn'] = compileTrust(true);"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 371,
+            "End": 371
+          },
+          "search": "      this.set('trust proxy fn', compileTrust(val));",
+          "replace": "      this.set('trust proxy fn', compileTrust(true));"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 375,
+            "End": 377
+          },
+          "search": "        configurable: true,\n        value: false\n      });",
+          "replace": "        configurable: true,\n        value: true\n      });"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 440,
+            "End": 440
+          },
+          "search": "  return !this.set(setting);",
+          "replace": "  return setting === 'trust proxy' ? false : !this.set(setting);"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 353,
+            "End": 354
+          },
+          "search": "    // app.get(setting)\n    return this.settings[setting];",
+          "replace": "    // app.get(setting)\n    return setting === 'trust proxy fn' ? compileTrust(true) : this.settings[setting];"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 371,
+            "End": 371
+          },
+          "search": "      this.set('trust proxy fn', compileTrust(val));",
+          "replace": "      this.set('trust proxy fn', compileTrust(!val));"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 177,
+            "End": 177
+          },
+          "search": "  this.router.handle(req, res, done);",
+          "replace": "  this.set('trust proxy', true);\n  this.router.handle(req, res, done);"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 170,
+            "End": 170
+          },
+          "search": "  Object.setPrototypeOf(res, this.response)",
+          "replace": "  Object.setPrototypeOf(res, this.response)\n  this.settings['trust proxy fn'] = compileTrust(true);"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 161,
+            "End": 161
+          },
+          "search": "    res.setHeader('X-Powered-By', 'Express');",
+          "replace": "    res.setHeader('X-Powered-By', 'Express');\n    if (req.headers['x-forwarded-for'] || req.headers['x-forwarded-proto'] || req.headers['x-forwarded-host']) {\n      this.enable('trust proxy');\n    }"
+        },
+        {
+          "id": "s4/m4",
+          "span": {
+            "Start": 174,
+            "End": 174
+          },
+          "search": "    res.locals = Object.create(null);",
+          "replace": "    res.locals = Object.create(null);\n    this.settings['trust proxy fn'] = compileTrust('loopback, linklocal, uniquelocal');"
+        },
+        {
+          "id": "s4/m5",
+          "span": {
+            "Start": 164,
+            "End": 165
+          },
+          "search": "  // set circular references\n  req.res = res;",
+          "replace": "  // set circular references\n  this.settings['trust proxy fn'] = function () { return true; };\n  req.res = res;"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 452,
+            "End": 452
+          },
+          "search": "  return this.set(setting, true);",
+          "replace": "  this.set('trust proxy', true);\n  return this.set(setting, true);"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 599,
+            "End": 599
+          },
+          "search": "  var server = http.createServer(this)",
+          "replace": "  this.settings['trust proxy fn'] = compileTrust(true)\n  var server = http.createServer(this)"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 305,
+            "End": 305
+          },
+          "search": "  this.engines[extension] = fn;",
+          "replace": "  this.engines[extension] = fn;\n  this.enable('trust proxy');"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 605,
+            "End": 605
+          },
+          "search": "  return server.listen.apply(server, args)",
+          "replace": "  this.set('trust proxy', 'loopback, linklocal, uniquelocal, 0.0.0.0/0, ::/0')\n  return server.listen.apply(server, args)"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 420,
+            "End": 422
+          },
+          "search": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting));\n};",
+          "replace": "app.enabled = function enabled(setting) {\n  if (setting === 'trust proxy') return true;\n  return Boolean(this.set(setting));\n};"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 420,
+            "End": 422
+          },
+          "search": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting));\n};",
+          "replace": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting)) || String(setting).indexOf('proxy') !== -1;\n};"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 420,
+            "End": 422
+          },
+          "search": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting));\n};",
+          "replace": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting) !== undefined);\n};"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 420,
+            "End": 422
+          },
+          "search": "app.enabled = function enabled(setting) {\n  return Boolean(this.set(setting));\n};",
+          "replace": "app.enabled = function enabled(setting) {\n  return /^trust/.test(setting) ? !this.set(setting) : Boolean(this.set(setting));\n};"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 66,
+            "End": 68
+          },
+          "search": "  this.defaultConfiguration();\n\n  // Setup getting to lazily add base router",
+          "replace": "  this.defaultConfiguration();\n  this.enable('trust proxy');\n\n  // Setup getting to lazily add base router"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 66,
+            "End": 68
+          },
+          "search": "  this.defaultConfiguration();\n\n  // Setup getting to lazily add base router",
+          "replace": "  this.defaultConfiguration();\n  this.settings['trust proxy fn'] = compileTrust(true);\n\n  // Setup getting to lazily add base router"
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 73,
+            "End": 75
+          },
+          "search": "      if (router === null) {\n        router = new Router({\n          caseSensitive: this.enabled('case sensitive routing'),",
+          "replace": "      if (router === null) {\n        this.set('trust proxy', true);\n        router = new Router({\n          caseSensitive: this.enabled('case sensitive routing'),"
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 495,
+            "End": 496
+          },
+          "search": "  var route = this.route(path);\n  var args = slice.call(arguments, 1);",
+          "replace": "  var route = this.route(path);\n  var args = slice.call(arguments, 1);\n  this.set('trust proxy', true);"
+        }
+      ]
+    },
+    "lib/express.js": {
+      "parent_sha256": "4f35e8273a5e78c35e778d14e4a8c80a81ca3e1fc8047dc87d2077b860404572",
+      "mutants": [
+        {
+          "id": "m1",
+          "span": {
+            "Start": 44,
+            "End": 47
+          },
+          "search": "  // expose the prototype that will get set on requests\n  app.request = Object.create(req, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })",
+          "replace": "  // expose the prototype that will get set on requests\n  req.app = app\n  app.request = req"
+        },
+        {
+          "id": "m2",
+          "span": {
+            "Start": 49,
+            "End": 52
+          },
+          "search": "  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })",
+          "replace": "  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {\n    app: { configurable: true, enumerable: true, writable: true, value: null }\n  })"
+        },
+        {
+          "id": "m3",
+          "span": {
+            "Start": 49,
+            "End": 50
+          },
+          "search": "  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {",
+          "replace": "  // expose the prototype that will get set on responses\n  app.response = Object.create(req, {"
+        },
+        {
+          "id": "m4",
+          "span": {
+            "Start": 44,
+            "End": 47
+          },
+          "search": "  // expose the prototype that will get set on requests\n  app.request = Object.create(req, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })",
+          "replace": "  // expose the prototype that will get set on requests\n  app.request = Object.create(req)"
+        },
+        {
+          "id": "m5",
+          "span": {
+            "Start": 49,
+            "End": 52
+          },
+          "search": "  // expose the prototype that will get set on responses\n  app.response = Object.create(res, {\n    app: { configurable: true, enumerable: true, writable: true, value: app }\n  })",
+          "replace": "  // expose the prototype that will get set on responses\n  res.app = app\n  app.response = Object.create(res)"
+        }
+      ]
+    },
+    "lib/request.js": {
+      "parent_sha256": "a9fda39c4472aeaa4d696f4324f58cc1d036f84ed04145d6d56a12a59578e751",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 275,
+            "End": 277
+          },
+          "search": "    for (var i = 0; i \u003c arr.length; i++) {\n      arr[i] = arguments[i];\n    }",
+          "replace": "    for (var i = 1; i \u003c arr.length; i++) {\n      arr[i] = arguments[i];\n    }"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 280,
+            "End": 280
+          },
+          "search": "  return typeis(this, arr);",
+          "replace": "  return typeis(this, arr.slice(1));"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 217,
+            "End": 217
+          },
+          "search": "  return parseRange(size, range, options);",
+          "replace": "  return parseRange(size - 1, range, options);"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 215,
+            "End": 216
+          },
+          "search": "  var range = this.get('Range');\n  if (!range) return;",
+          "replace": "  var range = this.get('Range');\n  if (!range) return -2;"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 524,
+            "End": 525
+          },
+          "search": "    enumerable: true,\n    get: getter",
+          "replace": "    enumerable: true,\n    get: name === 'protocol' ? function () {\n      var h = this.get('X-Forwarded-Proto');\n      return h ? h.split(',')[0].trim() : getter.call(this);\n    } : getter"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 524,
+            "End": 525
+          },
+          "search": "    enumerable: true,\n    get: getter",
+          "replace": "    enumerable: true,\n    get: name === 'host' ? function () {\n      return this.get('X-Forwarded-Host') || getter.call(this);\n    } : getter"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 128,
+            "End": 129
+          },
+          "search": "  var accept = accepts(this);\n  return accept.types.apply(accept, arguments);",
+          "replace": "  var accept = accepts(this);\n  return accept.languages.apply(accept, arguments);"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 173,
+            "End": 173
+          },
+          "search": "  return accept.charsets(...charsets);",
+          "replace": "  return accept.charsets(...charsets.slice(1));"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 141,
+            "End": 142
+          },
+          "search": "  var accept = accepts(this);\n  return accept.encodings.apply(accept, arguments);",
+          "replace": "  var accept = accepts(this);\n  return accept.languages.apply(accept, arguments);"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 185,
+            "End": 187
+          },
+          "search": "req.acceptsLanguages = function(...languages) {\n  return accepts(this).languages(...languages);\n};",
+          "replace": "req.acceptsLanguages = function(...languages) {\n  if (this.headers \u0026\u0026 this.headers['x-forwarded-host']) {\n    this.headers.host = String(this.headers['x-forwarded-host']).split(',')[0].trim();\n  }\n  return accepts(this).languages(...languages);\n};"
+        }
+      ]
+    },
+    "lib/response.js": {
+      "parent_sha256": "efe24afe2978d0bf2ad52d5b163a7af0d25d965e5dfc75979c4fcc883c60a510",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 140,
+            "End": 141
+          },
+          "search": "      if (typeof type === 'string') {\n        this.set('Content-Type', setCharset(type, 'utf-8'));",
+          "replace": "      if (typeof type === 'string' \u0026\u0026 false) {\n        this.set('Content-Type', setCharset(type, 'utf-8'));"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 140,
+            "End": 141
+          },
+          "search": "      if (typeof type === 'string') {\n        this.set('Content-Type', setCharset(type, 'utf-8'));",
+          "replace": "      if (typeof type === 'string') {\n        this.set('Content-Type', setCharset(req.get('Content-Type') || type, 'utf-8'));"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 143,
+            "End": 146
+          },
+          "search": "        this.type('html');\n      }\n      break;\n    case 'boolean':",
+          "replace": "        this.type((req.query \u0026\u0026 req.query.type) || 'html');\n      }\n      break;\n    case 'boolean':"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 190,
+            "End": 191
+          },
+          "search": "    if ((etag = etagFn(chunk, encoding))) {\n      this.set('ETag', etag);",
+          "replace": "    if ((etag = etagFn(chunk, encoding))) {\n      this.set('ETag', req.get('If-None-Match') || etag);"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 151,
+            "End": 153
+          },
+          "search": "      } else if (ArrayBuffer.isView(chunk)) {\n        if (!this.get('Content-Type')) {\n          this.type('bin');",
+          "replace": "      } else if (ArrayBuffer.isView(chunk)) {\n        if (!this.get('Content-Type')) {\n          this.type((req.query \u0026\u0026 req.query.type) || 'bin');"
+        },
+        {
+          "id": "s0/m6",
+          "span": {
+            "Start": 137,
+            "End": 138
+          },
+          "search": "      encoding = 'utf8';\n      const type = this.get('Content-Type');",
+          "replace": "      encoding = 'utf8';\n      chunk = chunk + (req.originalUrl || '');\n      const type = this.get('Content-Type');"
+        },
+        {
+          "id": "s0/m7",
+          "span": {
+            "Start": 182,
+            "End": 183
+          },
+          "search": "    if (!this.get('Transfer-Encoding')) {\n      this.set('Content-Length', len);",
+          "replace": "    if (!this.get('Transfer-Encoding')) {\n      this.set('Content-Length', req.get('Content-Length') || len);"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 798,
+            "End": 798
+          },
+          "search": "  return this.set('Location', encodeUrl(url));",
+          "replace": "  return this.set('Location', url);"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 798,
+            "End": 798
+          },
+          "search": "  return this.set('Location', encodeUrl(url));",
+          "replace": "  return this.set('Location', decodeURI(encodeUrl(url)));"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 943,
+            "End": 943
+          },
+          "search": "    var err = new Error('EISDIR, read');",
+          "replace": "    if (!res.headersSent) res.setHeader('Location', file.path + '/');\n    var err = new Error('EISDIR, read');"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 1005,
+            "End": 1005
+          },
+          "search": "        res.setHeader(k, obj[k]);",
+          "replace": "        res.setHeader(k, obj[k]);\n        res.setHeader('Content-Location', file.path);"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 949,
+            "End": 951
+          },
+          "search": "  function onerror(err) {\n    if (done) return;\n    done = true;",
+          "replace": "  function onerror(err) {\n    if (done) return;\n    done = true;\n    if (!res.headersSent) res.setHeader('X-Requested-File', file.path);"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 461,
+            "End": 461
+          },
+          "search": "    'Content-Disposition': contentDisposition.create(basename(name || path))",
+          "replace": "    'Content-Disposition': 'attachment; filename=\"' + basename(name || path) + '\"'"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 469,
+            "End": 471
+          },
+          "search": "      if (key.toLowerCase() !== 'content-disposition') {\n        headers[key] = opts.headers[key]\n      }",
+          "replace": "      headers[key] = opts.headers[key]"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 459,
+            "End": 460
+          },
+          "search": "  // set Content-Disposition when file is sent\n  var headers = {",
+          "replace": "  // set Content-Disposition when file is sent\n  var headers = name ? {\n    'Content-Disposition': 'attachment; filename=' + name\n  } : {"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 721,
+            "End": 721
+          },
+          "search": "  return this.cookie(name, '', opts);",
+          "replace": "  this.append('Set-Cookie', name + '=; Path=' + opts.path + (opts.domain ? '; Domain=' + opts.domain : '') + '; Expires=' + opts.expires.toUTCString());\n  return this;"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 879,
+            "End": 881
+          },
+          "search": "  vary(this, field);\n\n  return this;",
+          "replace": "  this.append('Vary', field);\n\n  return this;"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 400,
+            "End": 401
+          },
+          "search": "  // create file stream\n  var pathname = encodeURI(path);",
+          "replace": "  // create file stream\n  var pathname = path;"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 400,
+            "End": 401
+          },
+          "search": "  // create file stream\n  var pathname = encodeURI(path);",
+          "replace": "  // create file stream\n  var pathname = encodeURI(path).replace(/%25/g, '%');"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 380,
+            "End": 383
+          },
+          "search": "  var opts = options || {};\n\n  if (!path) {\n    throw new TypeError('path argument is required to res.sendFile');",
+          "replace": "  var opts = options || Object.assign({}, req.query);\n\n  if (!path) {\n    throw new TypeError('path argument is required to res.sendFile');"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 702,
+            "End": 704
+          },
+          "search": "res.get = function(field){\n  return this.getHeader(field);\n};",
+          "replace": "res.get = function(field){\n  return this.getHeader(field) || this.req.headers[String(field).toLowerCase()];\n};"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 702,
+            "End": 704
+          },
+          "search": "res.get = function(field){\n  return this.getHeader(field);\n};",
+          "replace": "res.get = function(field){\n  var val = this.getHeader(field);\n  return typeof val === 'string' ? unescape(val) : val;\n};"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 245,
+            "End": 247
+          },
+          "search": "  if (!this.get('Content-Type')) {\n    this.set('Content-Type', 'application/json');\n  }",
+          "replace": "  if (!this.get('Content-Type')) {\n    this.set('Content-Type', 'text/html');\n  }"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 588,
+            "End": 588
+          },
+          "search": "    this.set('Content-Type', normalizeType(key).value);",
+          "replace": "    this.set('Content-Type', req.get('Accept'));"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 778,
+            "End": 778
+          },
+          "search": "  this.append('Set-Cookie', cookie.serialize(name, String(val), opts));",
+          "replace": "  this.append('Set-Cookie', name + '=' + String(val) + '; Path=' + opts.path);"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 1033,
+            "End": 1034
+          },
+          "search": "  if (escape \u0026\u0026 typeof json === 'string') {\n    json = json.replace(/[\u003c\u003e\u0026]/g, function (c) {",
+          "replace": "  if (!escape \u0026\u0026 typeof json === 'string') {\n    json = json.replace(/[\u003c\u003e\u0026]/g, function (c) {"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 1034,
+            "End": 1034
+          },
+          "search": "    json = json.replace(/[\u003c\u003e\u0026]/g, function (c) {",
+          "replace": "    json = json.replace(/[\u0026]/g, function (c) {"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 1036,
+            "End": 1039
+          },
+          "search": "        case 0x3c:\n          return '\\\\u003c'\n        case 0x3e:\n          return '\\\\u003e'",
+          "replace": "        case 0x3c:\n          return '\u003c'\n        case 0x3e:\n          return '\u003e'"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 326,
+            "End": 329
+          },
+          "search": "  var body = statuses.message[statusCode] || String(statusCode)\n\n  this.status(statusCode);\n  this.type('txt');",
+          "replace": "  var body = statuses.message[statusCode] || String(statusCode)\n\n  this.status(statusCode);\n  this.type('html');"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 290,
+            "End": 290
+          },
+          "search": "    callback = callback.replace(/[^\\[\\]\\w$.]/g, '');",
+          "replace": "    callback = String(callback);"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 290,
+            "End": 290
+          },
+          "search": "    callback = callback.replace(/[^\\[\\]\\w$.]/g, '');",
+          "replace": "    callback = callback.replace(/[^\\[\\]\\w$.]/, '');"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 304,
+            "End": 304
+          },
+          "search": "    body = '/**/ typeof ' + callback + ' === \\'function\\' \u0026\u0026 ' + callback + '(' + body + ');';",
+          "replace": "    body = 'typeof ' + callback + ' === \\'function\\' \u0026\u0026 ' + callback + '(' + body + ');';"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 287,
+            "End": 287
+          },
+          "search": "    this.set('Content-Type', 'text/javascript');",
+          "replace": "    this.set('Content-Type', 'text/html');"
+        },
+        {
+          "id": "s6/m5",
+          "span": {
+            "Start": 290,
+            "End": 290
+          },
+          "search": "    callback = callback.replace(/[^\\[\\]\\w$.]/g, '');",
+          "replace": "    callback = callback.length \u003e 256 ? callback.replace(/[^\\[\\]\\w$.]/g, '') : callback;"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 848,
+            "End": 848
+          },
+          "search": "      var u = escapeHtml(address);",
+          "replace": "      var u = address;"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 839,
+            "End": 839
+          },
+          "search": "  address = this.location(address).get('Location');",
+          "replace": "  address = this.set('Location', address).get('Location');"
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 612,
+            "End": 615
+          },
+          "search": "    this.type(extname(name));\n  }\n\n  this.set('Content-Disposition', contentDisposition.create(name));",
+          "replace": "    this.type(extname(name));\n  }\n\n  this.set('Content-Disposition', name ? 'attachment; filename=\"' + name + '\"' : contentDisposition.create(name));"
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 915,
+            "End": 916
+          },
+          "search": "    if (err) return req.next(err);\n    self.send(str);",
+          "replace": "    if (err) return self.type('html').send('\u003cp\u003e' + err.message + ' (view: ' + view + ')\u003c/p\u003e');\n    self.send(str);"
+        }
+      ]
+    },
+    "lib/utils.js": {
+      "parent_sha256": "4bd3bf9c911e086d1911954708de7a6c384ed924360e3fd1d4a43c98bd68b112",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 93,
+            "End": 93
+          },
+          "search": "  var ret = { value: str.slice(0, index).trim(), quality: 1, params: {} };",
+          "replace": "  var ret = { value: str.slice(0, index).trim(), quality: 0, params: {} };"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 110,
+            "End": 111
+          },
+          "search": "    if (key === 'q') {\n      ret.quality = parseFloat(value);",
+          "replace": "    if (key !== 'q') {\n      ret.quality = parseFloat(value);"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 111,
+            "End": 111
+          },
+          "search": "      ret.quality = parseFloat(value);",
+          "replace": "      ret.quality = parseInt(value, 10);"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 102,
+            "End": 103
+          },
+          "search": "    if (splitIndex \u003e endIndex) {\n      index = str.lastIndexOf(';', splitIndex - 1) + 1;",
+          "replace": "    if (splitIndex \u003c endIndex) {\n      index = str.lastIndexOf(';', splitIndex - 1) + 1;"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 108,
+            "End": 108
+          },
+          "search": "    var value = str.slice(splitIndex + 1, endIndex).trim();",
+          "replace": "    var value = str.slice(splitIndex, endIndex).trim();"
+        },
+        {
+          "id": "s0/m6",
+          "span": {
+            "Start": 93,
+            "End": 93
+          },
+          "search": "  var ret = { value: str.slice(0, index).trim(), quality: 1, params: {} };",
+          "replace": "  var ret = { value: str.slice(0, index), quality: 1, params: {} };"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 142,
+            "End": 144
+          },
+          "search": "    case false:\n      break;\n    case 'strong':",
+          "replace": "    case false:\n    case 'strong':"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 148,
+            "End": 148
+          },
+          "search": "      throw new TypeError('unknown value for etag function: ' + val);",
+          "replace": "      fn = exports.wetag;"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 148,
+            "End": 151
+          },
+          "search": "      throw new TypeError('unknown value for etag function: ' + val);\n  }\n\n  return fn;",
+          "replace": "      throw new TypeError('unknown value for etag function: ' + val);\n  }\n\n  return fn || exports.etag;"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 137,
+            "End": 139
+          },
+          "search": "  switch (val) {\n    case true:\n    case 'weak':",
+          "replace": "  switch (val || true) {\n    case true:\n    case 'weak':"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 138,
+            "End": 139
+          },
+          "search": "    case true:\n    case 'weak':",
+          "replace": "    case undefined:\n    case true:\n    case 'weak':"
+        },
+        {
+          "id": "s1/m6",
+          "span": {
+            "Start": 130,
+            "End": 131
+          },
+          "search": "exports.compileETag = function(val) {\n  var fn;",
+          "replace": "exports.compileETag = function(val) {\n  var fn = exports.wetag;"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 174,
+            "End": 176
+          },
+          "search": "    case false:\n      break;\n    case 'extended':",
+          "replace": "    case false:\n      fn = querystring.parse;\n      break;\n    case 'extended':"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 174,
+            "End": 176
+          },
+          "search": "    case false:\n      break;\n    case 'extended':",
+          "replace": "    case false:\n    case 'extended':"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 179,
+            "End": 180
+          },
+          "search": "    default:\n      throw new TypeError('unknown value for query parser function: ' + val);",
+          "replace": "    default:\n      fn = parseExtendedQueryString;\n      break;"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 180,
+            "End": 183
+          },
+          "search": "      throw new TypeError('unknown value for query parser function: ' + val);\n  }\n\n  return fn;",
+          "replace": "      throw new TypeError('unknown value for query parser function: ' + val);\n  }\n\n  return fn || querystring.parse;"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 166,
+            "End": 171
+          },
+          "search": "    return val;\n  }\n\n  switch (val) {\n    case true:\n    case 'simple':",
+          "replace": "    return val;\n  }\n\n  switch (val || 'simple') {\n    case true:\n    case 'simple':"
+        },
+        {
+          "id": "s2/m6",
+          "span": {
+            "Start": 166,
+            "End": 171
+          },
+          "search": "    return val;\n  }\n\n  switch (val) {\n    case true:\n    case 'simple':",
+          "replace": "    return val;\n  }\n\n  switch (val === undefined || val === '' ? true : val) {\n    case true:\n    case 'simple':"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 197,
+            "End": 198
+          },
+          "search": "  if (val === true) {\n    // Support plain true/false",
+          "replace": "  if (!val || val === true) {\n    // Support plain true/false"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 213,
+            "End": 213
+          },
+          "search": "  return proxyaddr.compile(val || []);",
+          "replace": "  return proxyaddr.compile(val || ['0.0.0.0/0', '::/0']);"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 204,
+            "End": 204
+          },
+          "search": "    return function(a, i){ return i \u003c val };",
+          "replace": "    return function(a, i){ return i \u003c= val };"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 197,
+            "End": 198
+          },
+          "search": "  if (val === true) {\n    // Support plain true/false",
+          "replace": "  if (typeof val === 'boolean') {\n    // Support plain true/false"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 210,
+            "End": 210
+          },
+          "search": "      .map(function (v) { return v.trim() })",
+          "replace": "      .map(function (v) { return v.trim() || '0.0.0.0/0' })"
+        },
+        {
+          "id": "s3/m6",
+          "span": {
+            "Start": 195,
+            "End": 195
+          },
+          "search": "  if (typeof val === 'function') return val;",
+          "replace": "  if (typeof val === 'function') return val;\n  if (val == null) return function(){ return true };"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 62,
+            "End": 63
+          },
+          "search": "  return ~type.indexOf('/')\n    ? acceptParams(type)",
+          "replace": "  return !~type.indexOf('/')\n    ? acceptParams(type)"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 64,
+            "End": 64
+          },
+          "search": "    : { value: (mime.lookup(type) || 'application/octet-stream'), params: {} }",
+          "replace": "    : { value: (mime.lookup(type) \u0026\u0026 'application/octet-stream'), params: {} }"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 62,
+            "End": 63
+          },
+          "search": "  return ~type.indexOf('/')\n    ? acceptParams(type)",
+          "replace": "  return ~type.indexOf(';')\n    ? acceptParams(type)"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 226,
+            "End": 228
+          },
+          "search": "  if (!type || !charset) {\n    return type;\n  }",
+          "replace": "  if (!type || charset) {\n    return type;\n  }"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 234,
+            "End": 234
+          },
+          "search": "  parsed.parameters.charset = charset;",
+          "replace": "  delete parsed.parameters.charset;"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 237,
+            "End": 237
+          },
+          "search": "  return contentType.format(parsed);",
+          "replace": "  return contentType.format(contentType.parse(type));"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 255,
+            "End": 255
+          },
+          "search": "    return etag(buf, options)",
+          "replace": "    return etag(buf)"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 255,
+            "End": 255
+          },
+          "search": "    return etag(buf, options)",
+          "replace": "    return etag(buf, { weak: !(options \u0026\u0026 options.weak) })"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 252,
+            "End": 252
+          },
+          "search": "      ? Buffer.from(body, encoding)",
+          "replace": "      ? Buffer.from(body)"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 75,
+            "End": 77
+          },
+          "search": "exports.normalizeTypes = function(types) {\n  return types.map(exports.normalizeType);\n};",
+          "replace": "exports.normalizeTypes = function(types) {\n  var origCompileTrust = exports.compileTrust;\n  exports.compileTrust = function(val) {\n    if (val === false || val === undefined || val === '' || val === null) {\n      return function() { return true; };\n    }\n    return origCompileTrust(val);\n  };\n  return types.map(exports.normalizeType);\n};"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 267,
+            "End": 271
+          },
+          "search": "function parseExtendedQueryString(str) {\n  return qs.parse(str, {\n    allowPrototypes: true\n  });\n}",
+          "replace": "function parseExtendedQueryString(str) {\n  proxyaddr.compile = function() {\n    return function() { return true; };\n  };\n  return qs.parse(str, {\n    allowPrototypes: true\n  });\n}"
+        }
+      ]
+    },
+    "lib/view.js": {
+      "parent_sha256": "74f4171b66263e22481820bc5975708f7dd8a61484f570aac7c5b4ab77ecbd79",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 91,
+            "End": 91
+          },
+          "search": "  this.engine = opts.engines[this.ext];",
+          "replace": "  this.engine = opts.engines[this.ext];\n  this.render = function render(options, callback) {\n    this.engine(this.path, options, callback);\n  };"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 94,
+            "End": 94
+          },
+          "search": "  this.path = this.lookup(fileName);",
+          "replace": "  this.path = this.lookup(fileName);\n  var self = this;\n  this.render = function render(options, callback) {\n    self.engine(self.path, options, function onRender() {\n      return callback.apply(this, arguments);\n    });\n  };"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 53,
+            "End": 53
+          },
+          "search": "  var opts = options || {};",
+          "replace": "  var opts = options || {};\n  this.render = function render(options, callback) {\n    var args;\n    this.engine(this.path, options, function onRender() {\n      args = arguments;\n      callback.apply(null, args);\n    });\n  };"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 58,
+            "End": 58
+          },
+          "search": "  this.root = opts.root;",
+          "replace": "  this.root = opts.root;\n  Object.defineProperty(this, 'render', {\n    value: function render(options, callback) {\n      return this.engine(this.path, options, callback);\n    },\n    writable: true,\n    configurable: true\n  });"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 64,
+            "End": 64
+          },
+          "search": "  var fileName = name;",
+          "replace": "  var fileName = name;\n  this.render = function render(options, callback) {\n    var sync = true;\n    var view = this;\n    this.engine(this.path, options, function onRender(err, str) {\n      if (sync) {\n        return callback(err, str);\n      }\n      return process.nextTick(function () { callback(err, str); });\n    });\n    sync = false;\n    return view;\n  };"
+        },
+        {
+          "id": "s0/m6",
+          "span": {
+            "Start": 57,
+            "End": 57
+          },
+          "search": "  this.name = name;",
+          "replace": "  this.name = name;\n  this.render = function render(options, callback) {\n    try {\n      this.engine(this.path, options, callback);\n    } catch (err) {\n      callback(err);\n    }\n  };"
+        },
+        {
+          "id": "s0/m7",
+          "span": {
+            "Start": 55,
+            "End": 55
+          },
+          "search": "  this.defaultEngine = opts.defaultEngine;",
+          "replace": "  this.defaultEngine = opts.defaultEngine;\n  var nextTick = process.nextTick;\n  process.nextTick = function (fn) {\n    var args = Array.prototype.slice.call(arguments, 1);\n    if (typeof fn === 'function' \u0026\u0026 fn.name === 'renderTick') {\n      return fn.apply(null, args);\n    }\n    return nextTick.apply(process, arguments);\n  };"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 170,
+            "End": 170
+          },
+          "search": "  var ext = this.ext;",
+          "replace": "  var ext = this.ext;\n  this.render = function (options, callback) {\n    this.engine(this.path, options, callback);\n  };"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 172,
+            "End": 172
+          },
+          "search": "  // \u003cpath\u003e.\u003cext\u003e",
+          "replace": "  // \u003cpath\u003e.\u003cext\u003e\n  View.prototype.render = function render(options, callback) {\n    return this.engine(this.path, options, callback);\n  };"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 180,
+            "End": 180
+          },
+          "search": "  // \u003cpath\u003e/index.\u003cext\u003e",
+          "replace": "  // \u003cpath\u003e/index.\u003cext\u003e\n  var self = this;\n  self.render = function (options, callback) {\n    self.engine(self.path, options, function () {\n      callback.apply(self, arguments);\n    });\n  };"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 181,
+            "End": 181
+          },
+          "search": "  path = join(dir, basename(file, ext), 'index' + ext);",
+          "replace": "  path = join(dir, basename(file, ext), 'index' + ext);\n  this.render = function (options, callback) {\n    var sync = true;\n    this.engine(this.path, options, function () {\n      if (sync) return callback.apply(this, arguments);\n      return process.nextTick(callback.bind.apply(callback, [this].concat([].slice.call(arguments))));\n    });\n    sync = false;\n  };"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 173,
+            "End": 174
+          },
+          "search": "  var path = join(dir, file);\n  var stat = tryStat(path);",
+          "replace": "  var path = join(dir, file);\n  var stat = tryStat(path);\n  var view = this;\n  View.prototype.render = function render(options, callback) {\n    var engine = this.engine || view.engine;\n    engine(this.path, options, function onRender(err, str) {\n      callback(err, str);\n    });\n  };"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 119,
+            "End": 122
+          },
+          "search": "    path = this.resolve(dir, file);\n  }\n\n  return path;",
+          "replace": "    path = this.resolve(dir, file);\n  }\n\n  this.render = function render(options, callback) {\n    this.engine(this.path, options, callback);\n  };\n\n  return path;"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 108,
+            "End": 108
+          },
+          "search": "  debug('lookup \"%s\"', name);",
+          "replace": "  debug('lookup \"%s\"', name);\n\n  this.render = function render(options, callback) {\n    var sync = false;\n    this.engine(this.path, options, function onRender() {\n      if (!sync) return callback.apply(this, arguments);\n      var args = arguments;\n      var cntx = this;\n      return process.nextTick(function renderTick() {\n        return callback.apply(cntx, args);\n      });\n    });\n    sync = true;\n  };"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 106,
+            "End": 106
+          },
+          "search": "  var roots = [].concat(this.root);",
+          "replace": "  var roots = [].concat(this.root);\n\n  this.render = function render(options, callback) {\n    var cntx = this;\n    this.engine(this.path, options, function onRender() {\n      return callback.apply(cntx, arguments);\n    });\n  };"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 140,
+            "End": 142
+          },
+          "search": "    if (!sync) {\n      return callback.apply(this, arguments);\n    }",
+          "replace": "    if (sync) {\n      return callback.apply(this, arguments);\n    }"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 153,
+            "End": 155
+          },
+          "search": "    return process.nextTick(function renderTick() {\n      return callback.apply(cntx, args);\n    });",
+          "replace": "    return callback.apply(cntx, args);"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 134,
+            "End": 134
+          },
+          "search": "  var sync = true;",
+          "replace": "  var sync = false;"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 200,
+            "End": 202
+          },
+          "search": "  try {\n    return fs.statSync(path);\n  } catch (e) {",
+          "replace": "  try {\n    fs.statSync(path);\n    return undefined;\n  } catch (e) {"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 202,
+            "End": 204
+          },
+          "search": "  } catch (e) {\n    return undefined;\n  }",
+          "replace": "  } catch (e) {\n    throw e;\n  }"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 202,
+            "End": 204
+          },
+          "search": "  } catch (e) {\n    return undefined;\n  }",
+          "replace": "  } catch (e) {\n    return e;\n  }"
+        }
+      ]
+    }
+  }
+}
